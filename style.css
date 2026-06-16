@@ -1,0 +1,116 @@
+  --block-color: var(--sensor);
+}
+
+.block.container {
+  width: min(100%, 470px);
+}
+
+.block.container::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 38px;
+  bottom: 0;
+  width: 28px;
+  border-radius: 0 0 0 6px;
+  background: var(--block-color);
+}
+
+.block-body {
+  position: relative;
+  min-height: 54px;
+  margin-left: 28px;
+  padding: 10px 10px 12px;
+  border-radius: 0 0 6px 6px;
+  background: color-mix(in srgb, var(--block-color) 18%, white);
+  border: 2px solid var(--block-color);
+  border-top: 0;
+}
+
+.block-body::before {
+  content: "ここに入れる";
+  display: block;
+  color: rgba(23, 32, 42, 0.45);
+  font-size: 12px;
+  font-weight: 800;
+  margin: 0 0 7px;
+}
+
+.block-body:has(.block)::before {
+  display: none;
+}
+
+.dropzone.drag-over {
+  outline: 3px dashed rgba(23, 32, 42, 0.35);
+  outline-offset: -6px;
+}
+
+.palette .block {
+  width: 100%;
+}
+
+.palette .block-body {
+  min-height: 34px;
+}
+
+.ghost {
+  opacity: 0.35;
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .program-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .palette {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .palette-list {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+
+  .workspace {
+    min-height: 440px;
+  }
+}
+
+@media (max-width: 620px) {
+  .app-shell {
+    width: 100vw;
+    min-height: 100vh;
+    margin: 0;
+    gap: 0;
+  }
+
+  .stage-panel,
+  .program-panel {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .panel-header,
+  .status-line,
+  .workspace-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .toolbar,
+  .workspace-controls {
+    justify-content: flex-start;
+  }
+
+  .speed-control {
+    margin-left: 0;
+  }
+
+  .grid {
+    width: min(100%, 86vw);
+  }
+}
