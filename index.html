@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scratch Grid Prototype</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage-panel" aria-label="プレイフィールド">
+        <header class="panel-header">
+          <div>
+            <p class="eyebrow">Play Field</p>
+            <h1>15 x 15 Grid</h1>
+          </div>
+          <div class="position-readout" aria-live="polite">
+            <span>X <strong id="readout-x">8</strong></span>
+            <span>Y <strong id="readout-y">8</strong></span>
+          </div>
+        </header>
+
+        <div class="stage-wrap">
+          <div id="grid" class="grid" aria-hidden="true"></div>
+        </div>
+
+        <div class="status-line">
+          <span id="run-state">待機中</span>
+          <span id="last-action">ブロックを右側に並べて実行できます</span>
+        </div>
+      </section>
+
+      <section class="program-panel" aria-label="プログラミングフィールド">
+        <header class="panel-header program-header">
+          <div>
+            <p class="eyebrow">Programming Field</p>
+            <h2>ブロックで動きを作る</h2>
+          </div>
+          <div class="toolbar">
+            <button id="run-btn" class="primary" type="button" title="実行">Run</button>
+            <button id="step-btn" type="button" title="1ブロックだけ実行">Step</button>
+            <button id="stop-btn" type="button" title="停止">Stop</button>
+            <button id="reset-btn" type="button" title="位置をリセット">Reset</button>
+          </div>
+        </header>
+
+        <div class="program-layout">
+          <aside class="palette" aria-label="ブロックパレット">
+            <div class="palette-title">Parts</div>
+            <div id="palette-list" class="palette-list"></div>
+          </aside>
+
+          <div class="workspace-area">
+            <div class="workspace-controls">
+              <button id="sample-btn" type="button">サンプル配置</button>
+              <button id="clear-btn" type="button">全消去</button>
+              <label class="speed-control">
+                Speed
+                <input id="speed-range" type="range" min="60" max="600" step="20" value="220" />
+              </label>
+            </div>
+            <div id="workspace" class="workspace dropzone" data-zone="workspace" aria-label="スクリプトワークスペース">
+              <p id="empty-hint" class="empty-hint">左のパーツをここへドラッグ</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="block-template">
+      <div class="block" draggable="true">
+        <div class="block-main">
+          <span class="drag-handle" aria-hidden="true">::</span>
+          <span class="block-label"></span>
+        </div>
+      </div>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
