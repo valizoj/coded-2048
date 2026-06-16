@@ -1,0 +1,100 @@
+const SIZE = 15;
+const CENTER = Math.floor(SIZE / 2);
+
+const state = {
+  player: { x: CENTER, y: CENTER },
+  path: new Set(),
+  running: false,
+  stopRequested: false,
+  stepQueue: [],
+};
+
+const blocks = {
+  move: {
+    group: "motion",
+    label: "move",
+    makeLabel(block) {
+      return [
+        text("move"),
+        select("direction", [
+          ["up", "上"],
+          ["down", "下"],
+          ["left", "左"],
+          ["right", "右"],
+        ]),
+        number("steps", block?.steps ?? 1, 1, 15),
+        text("マス"),
+      ];
+    },
+  },
+  repeat: {
+    group: "control",
+    container: true,
+    label: "repeat",
+    makeLabel(block) {
+      return [number("times", block?.times ?? 3, 1, 20), text("回繰り返す")];
+    },
+  },
+  if: {
+    group: "logic",
+    container: true,
+    label: "if",
+    makeLabel() {
+      return [
+        text("もし"),
+        select("condition", [
+          ["canMoveUp", "上に進める"],
+          ["canMoveDown", "下に進める"],
+          ["canMoveLeft", "左に進める"],
+          ["canMoveRight", "右に進める"],
+          ["isCenter", "中央にいる"],
+          ["xEven", "Xが偶数"],
+          ["yEven", "Yが偶数"],
+        ]),
+        text("なら"),
+      ];
+    },
+  },
+  wait: {
+    group: "sensor",
+    label: "wait",
+    makeLabel(block) {
+      return [text("待つ"), number("ms", block?.ms ?? 300, 60, 2000), text("ミリ秒")];
+    },
+  },
+};
+
+const grid = document.querySelector("#grid");
+const readoutX = document.querySelector("#readout-x");
+const readoutY = document.querySelector("#readout-y");
+const runState = document.querySelector("#run-state");
+const lastAction = document.querySelector("#last-action");
+const paletteList = document.querySelector("#palette-list");
+const workspace = document.querySelector("#workspace");
+const emptyHint = document.querySelector("#empty-hint");
+const runBtn = document.querySelector("#run-btn");
+const stepBtn = document.querySelector("#step-btn");
+const stopBtn = document.querySelector("#stop-btn");
+const resetBtn = document.querySelector("#reset-btn");
+const sampleBtn = document.querySelector("#sample-btn");
+const clearBtn = document.querySelector("#clear-btn");
+const speedRange = document.querySelector("#speed-range");
+
+let draggedBlock = null;
+let draggedFromPalette = false;
+
+init();
+
+function init() {
+  renderGrid();
+  renderPalette();
+  wireDropzone(workspace);
+  render();
+
+  runBtn.addEventListener("click", () => runProgram());
+  stepBtn.addEventListener("click", () => stepProgram());
+  stopBtn.addEventListener("click", () => {
+    state.stopRequested = true;
+    setStatus("停止中", "現在の処理が終わったら止まります");
+  });
+  resetBtn.addEventListener("click", resetPlayer);
